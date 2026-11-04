@@ -1482,6 +1482,55 @@
       ]
     },
     {
+      "name": "file-upload",
+      "type": "registry:ui",
+      "title": "File Upload",
+      "description": "A dropzone and a file list for choosing files, with validation. It does not upload anything.",
+      "dependencies": [
+        "@lucide/vue@^1.59.0",
+        "@vueuse/core@^15.0.0",
+        "reka-ui@^2.11.0"
+      ],
+      "registryDependencies": [
+        "button",
+        "progress"
+      ],
+      "files": [
+        {
+          "path": "ui/file-upload/FileUpload.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "ui/file-upload/FileUploadDropzone.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "ui/file-upload/FileUploadErrors.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "ui/file-upload/FileUploadItem.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "ui/file-upload/FileUploadList.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "ui/file-upload/FileUploadTrigger.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "ui/file-upload/index.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "ui/file-upload/file-upload-state.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "form",
       "type": "registry:ui",
       "title": "Form",
@@ -2925,6 +2974,31 @@
         },
         {
           "path": "ui/tooltip/index.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "tree",
+      "type": "registry:ui",
+      "title": "Tree",
+      "description": "A list of items that can be expanded, collapsed, and selected, such as a file tree.",
+      "dependencies": [
+        "@lucide/vue@^1.59.0",
+        "reka-ui@^2.11.0"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "ui/tree/Tree.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "ui/tree/TreeItem.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "ui/tree/index.ts",
           "type": "registry:ui"
         }
       ]
@@ -6681,6 +6755,106 @@
       ]
     },
     {
+      "name": "file-upload-demo",
+      "type": "registry:example",
+      "title": "FileUpload",
+      "dependencies": [
+        "@lucide/vue@^1.59.0"
+      ],
+      "registryDependencies": [
+        "file-upload"
+      ],
+      "files": [
+        {
+          "path": "example/FileUpload.vue",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "file-upload-button",
+      "type": "registry:example",
+      "title": "FileUploadButton",
+      "dependencies": [],
+      "registryDependencies": [
+        "file-upload"
+      ],
+      "files": [
+        {
+          "path": "example/FileUploadButton.vue",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "file-upload-disabled",
+      "type": "registry:example",
+      "title": "FileUploadDisabled",
+      "dependencies": [
+        "@lucide/vue@^1.59.0"
+      ],
+      "registryDependencies": [
+        "file-upload"
+      ],
+      "files": [
+        {
+          "path": "example/FileUploadDisabled.vue",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "file-upload-multiple",
+      "type": "registry:example",
+      "title": "FileUploadMultiple",
+      "dependencies": [
+        "@lucide/vue@^1.59.0"
+      ],
+      "registryDependencies": [
+        "file-upload"
+      ],
+      "files": [
+        {
+          "path": "example/FileUploadMultiple.vue",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "file-upload-progress",
+      "type": "registry:example",
+      "title": "FileUploadProgress",
+      "dependencies": [
+        "@lucide/vue@^1.59.0"
+      ],
+      "registryDependencies": [
+        "file-upload"
+      ],
+      "files": [
+        {
+          "path": "example/FileUploadProgress.vue",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "file-upload-validation",
+      "type": "registry:example",
+      "title": "FileUploadValidation",
+      "dependencies": [
+        "@lucide/vue@^1.59.0"
+      ],
+      "registryDependencies": [
+        "file-upload"
+      ],
+      "files": [
+        {
+          "path": "example/FileUploadValidation.vue",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
       "name": "hover-card-demo",
       "type": "registry:example",
       "title": "HoverCard",
@@ -8425,6 +8599,110 @@
       "files": [
         {
           "path": "example/Tooltip.vue",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "tree-demo",
+      "type": "registry:example",
+      "title": "Tree",
+      "dependencies": [
+        "@lucide/vue@^1.59.0"
+      ],
+      "registryDependencies": [
+        "tree"
+      ],
+      "files": [
+        {
+          "path": "example/Tree.vue",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "tree-checkbox",
+      "type": "registry:example",
+      "title": "TreeCheckbox",
+      "dependencies": [
+        "@lucide/vue@^1.59.0"
+      ],
+      "registryDependencies": [
+        "checkbox",
+        "tree"
+      ],
+      "files": [
+        {
+          "path": "example/TreeCheckbox.vue",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "tree-custom-item",
+      "type": "registry:example",
+      "title": "TreeCustomItem",
+      "dependencies": [
+        "@lucide/vue@^1.59.0"
+      ],
+      "registryDependencies": [
+        "badge",
+        "tree"
+      ],
+      "files": [
+        {
+          "path": "example/TreeCustomItem.vue",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "tree-disabled",
+      "type": "registry:example",
+      "title": "TreeDisabled",
+      "dependencies": [
+        "@lucide/vue@^1.59.0"
+      ],
+      "registryDependencies": [
+        "tree"
+      ],
+      "files": [
+        {
+          "path": "example/TreeDisabled.vue",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "tree-multiple",
+      "type": "registry:example",
+      "title": "TreeMultiple",
+      "dependencies": [
+        "@lucide/vue@^1.59.0"
+      ],
+      "registryDependencies": [
+        "tree"
+      ],
+      "files": [
+        {
+          "path": "example/TreeMultiple.vue",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "tree-rtl",
+      "type": "registry:example",
+      "title": "TreeRtl",
+      "dependencies": [
+        "@lucide/vue@^1.59.0"
+      ],
+      "registryDependencies": [
+        "tree"
+      ],
+      "files": [
+        {
+          "path": "example/TreeRtl.vue",
           "type": "registry:example"
         }
       ]
