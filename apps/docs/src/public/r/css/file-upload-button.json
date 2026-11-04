@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "file-upload-button",
+  "type": "registry:example",
+  "title": "FileUploadButton",
+  "dependencies": [],
+  "registryDependencies": [
+    "file-upload"
+  ],
+  "files": [
+    {
+      "path": "example/FileUploadButton.vue",
+      "content": "<script setup lang=\"ts\">\nimport { ref } from 'vue';\nimport {\n  FileUpload,\n  FileUploadItem,\n  FileUploadList,\n  FileUploadTrigger,\n} from '@/components/ui/file-upload';\n\nconst files = ref<File[]>([]);\n</script>\n\n<template>\n  <FileUpload\n    v-model=\"files\"\n    accept=\".pdf\"\n    class=\"example-sigma-ui-file-upload-button\"\n  >\n    <div>\n      <FileUploadTrigger>\n        Choose a PDF\n      </FileUploadTrigger>\n    </div>\n    <FileUploadList>\n      <FileUploadItem\n        v-for=\"file in files\"\n        :key=\"`${file.name}-${file.lastModified}`\"\n        :file=\"file\"\n      />\n    </FileUploadList>\n  </FileUpload>\n</template>\n\n<style>\n@layer base, components;\n\n@layer components {\n  .example-sigma-ui-file-upload-button {\n    max-width: 28rem;\n  }\n}\n</style>\n",
+      "type": "registry:example"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "file-upload-validation",
+  "type": "registry:example",
+  "title": "FileUploadValidation",
+  "dependencies": [
+    "@lucide/vue@^1.59.0"
+  ],
+  "registryDependencies": [
+    "file-upload"
+  ],
+  "files": [
+    {
+      "path": "example/FileUploadValidation.vue",
+      "content": "<script setup lang=\"ts\">\nimport { ref } from 'vue';\nimport { UploadIcon } from '@lucide/vue';\nimport {\n  FileUpload,\n  FileUploadDropzone,\n  FileUploadErrors,\n  FileUploadItem,\n  FileUploadList,\n} from '@/components/ui/file-upload';\n\nconst files = ref<File[]>([]);\n</script>\n\n<template>\n  <FileUpload\n    v-model=\"files\"\n    multiple\n    accept=\".pdf,.png,.jpg\"\n    :max-files=\"3\"\n    :max-size=\"2 * 1024 * 1024\"\n    class=\"max-w-md\"\n  >\n    <FileUploadDropzone>\n      <UploadIcon />\n      <p>\n        <span class=\"font-medium text-foreground\">Click to upload</span> or drag files here\n      </p>\n      <p class=\"text-xs\">\n        PDF, PNG, or JPG. Up to 3 files, 2 MB each.\n      </p>\n    </FileUploadDropzone>\n    <FileUploadErrors />\n    <FileUploadList>\n      <FileUploadItem\n        v-for=\"file in files\"\n        :key=\"`${file.name}-${file.lastModified}`\"\n        :file=\"file\"\n      />\n    </FileUploadList>\n  </FileUpload>\n</template>\n",
+      "type": "registry:example"
+    }
+  ]
+}

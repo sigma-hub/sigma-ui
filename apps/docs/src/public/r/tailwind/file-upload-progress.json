@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "file-upload-progress",
+  "type": "registry:example",
+  "title": "FileUploadProgress",
+  "dependencies": [
+    "@lucide/vue@^1.59.0"
+  ],
+  "registryDependencies": [
+    "file-upload"
+  ],
+  "files": [
+    {
+      "path": "example/FileUploadProgress.vue",
+      "content": "<script setup lang=\"ts\">\nimport { onBeforeUnmount, reactive, ref, watch } from 'vue';\nimport { UploadIcon } from '@lucide/vue';\nimport {\n  FileUpload,\n  FileUploadDropzone,\n  FileUploadItem,\n  FileUploadList,\n} from '@/components/ui/file-upload';\n\nconst files = ref<File[]>([]);\nconst progress = reactive<Record<string, number>>({});\nconst timers = new Map<string, ReturnType<typeof setInterval>>();\n\nfunction getKey(file: File) {\n  return `${file.name}-${file.size}-${file.lastModified}`;\n}\n\n// The component does not upload anything. This example fakes the progress that a real request would report.\nfunction simulateUpload(file: File) {\n  const key = getKey(file);\n\n  progress[key] = 0;\n  timers.set(key, setInterval(() => {\n    progress[key] = Math.min(100, progress[key] + 10 + Math.random() * 15);\n\n    if (progress[key] >= 100) {\n      clearInterval(timers.get(key));\n      timers.delete(key);\n    }\n  }, 300));\n}\n\nwatch(files, (current) => {\n  for (const file of current) {\n    if (!(getKey(file) in progress)) {\n      simulateUpload(file);\n    }\n  }\n});\n\nonBeforeUnmount(() => {\n  timers.forEach(timer => clearInterval(timer));\n});\n</script>\n\n<template>\n  <FileUpload\n    v-model=\"files\"\n    multiple\n    class=\"max-w-md\"\n  >\n    <FileUploadDropzone>\n      <UploadIcon />\n      <p>\n        <span class=\"font-medium text-foreground\">Click to upload</span> or drag files here\n      </p>\n    </FileUploadDropzone>\n    <FileUploadList>\n      <FileUploadItem\n        v-for=\"file in files\"\n        :key=\"getKey(file)\"\n        :file=\"file\"\n        :progress=\"progress[getKey(file)]\"\n      />\n    </FileUploadList>\n  </FileUpload>\n</template>\n",
+      "type": "registry:example"
+    }
+  ]
+}

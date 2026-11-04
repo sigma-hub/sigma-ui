@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "file-upload-disabled",
+  "type": "registry:example",
+  "title": "FileUploadDisabled",
+  "dependencies": [
+    "@lucide/vue@^1.59.0"
+  ],
+  "registryDependencies": [
+    "file-upload"
+  ],
+  "files": [
+    {
+      "path": "example/FileUploadDisabled.vue",
+      "content": "<script setup lang=\"ts\">\nimport { ref } from 'vue';\nimport { UploadIcon } from '@lucide/vue';\nimport {\n  FileUpload,\n  FileUploadDropzone,\n} from '@/components/ui/file-upload';\n\nconst files = ref<File[]>([]);\n</script>\n\n<template>\n  <FileUpload\n    v-model=\"files\"\n    disabled\n    class=\"max-w-md\"\n  >\n    <FileUploadDropzone>\n      <UploadIcon />\n      <p>Uploads are turned off</p>\n    </FileUploadDropzone>\n  </FileUpload>\n</template>\n",
+      "type": "registry:example"
+    }
+  ]
+}

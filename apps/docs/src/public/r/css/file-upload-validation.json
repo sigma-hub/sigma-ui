@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "file-upload-validation",
+  "type": "registry:example",
+  "title": "FileUploadValidation",
+  "dependencies": [
+    "@lucide/vue@^1.59.0"
+  ],
+  "registryDependencies": [
+    "file-upload"
+  ],
+  "files": [
+    {
+      "path": "example/FileUploadValidation.vue",
+      "content": "<script setup lang=\"ts\">\nimport { ref } from 'vue';\nimport { UploadIcon } from '@lucide/vue';\nimport {\n  FileUpload,\n  FileUploadDropzone,\n  FileUploadErrors,\n  FileUploadItem,\n  FileUploadList,\n} from '@/components/ui/file-upload';\n\nconst files = ref<File[]>([]);\n</script>\n\n<template>\n  <FileUpload\n    v-model=\"files\"\n    multiple\n    accept=\".pdf,.png,.jpg\"\n    :max-files=\"3\"\n    :max-size=\"2 * 1024 * 1024\"\n    class=\"example-sigma-ui-file-upload-validation\"\n  >\n    <FileUploadDropzone>\n      <UploadIcon />\n      <p>\n        <span class=\"example-sigma-ui-file-upload-validation__strong\">Click to upload</span> or drag files here\n      </p>\n      <p class=\"example-sigma-ui-file-upload-validation__hint\">\n        PDF, PNG, or JPG. Up to 3 files, 2 MB each.\n      </p>\n    </FileUploadDropzone>\n    <FileUploadErrors />\n    <FileUploadList>\n      <FileUploadItem\n        v-for=\"file in files\"\n        :key=\"`${file.name}-${file.lastModified}`\"\n        :file=\"file\"\n      />\n    </FileUploadList>\n  </FileUpload>\n</template>\n\n<style>\n@layer base, components;\n\n@layer components {\n  .example-sigma-ui-file-upload-validation {\n    max-width: 28rem;\n  }\n\n  .example-sigma-ui-file-upload-validation__strong {\n    color: var(--foreground);\n    font-weight: 500;\n  }\n\n  .example-sigma-ui-file-upload-validation__hint {\n    font-size: 0.75rem;\n    line-height: 1rem;\n  }\n}\n</style>\n",
+      "type": "registry:example"
+    }
+  ]
+}

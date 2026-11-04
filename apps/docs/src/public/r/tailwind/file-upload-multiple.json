@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "file-upload-multiple",
+  "type": "registry:example",
+  "title": "FileUploadMultiple",
+  "dependencies": [
+    "@lucide/vue@^1.59.0"
+  ],
+  "registryDependencies": [
+    "file-upload"
+  ],
+  "files": [
+    {
+      "path": "example/FileUploadMultiple.vue",
+      "content": "<script setup lang=\"ts\">\nimport { ref } from 'vue';\nimport { UploadIcon } from '@lucide/vue';\nimport {\n  FileUpload,\n  FileUploadDropzone,\n  FileUploadItem,\n  FileUploadList,\n} from '@/components/ui/file-upload';\n\nconst files = ref<File[]>([]);\n</script>\n\n<template>\n  <FileUpload\n    v-model=\"files\"\n    multiple\n    accept=\"image/*\"\n    class=\"max-w-md\"\n  >\n    <FileUploadDropzone>\n      <UploadIcon />\n      <p>\n        <span class=\"font-medium text-foreground\">Click to upload</span> or drag images here\n      </p>\n      <p class=\"text-xs\">\n        PNG, JPG, or GIF\n      </p>\n    </FileUploadDropzone>\n    <FileUploadList>\n      <FileUploadItem\n        v-for=\"file in files\"\n        :key=\"`${file.name}-${file.lastModified}`\"\n        :file=\"file\"\n        preview\n      />\n    </FileUploadList>\n  </FileUpload>\n</template>\n",
+      "type": "registry:example"
+    }
+  ]
+}
