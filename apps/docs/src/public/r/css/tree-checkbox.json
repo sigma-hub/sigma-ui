@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "tree-checkbox",
+  "type": "registry:example",
+  "title": "TreeCheckbox",
+  "dependencies": [
+    "@lucide/vue@^1.59.0"
+  ],
+  "registryDependencies": [
+    "checkbox",
+    "tree"
+  ],
+  "files": [
+    {
+      "path": "example/TreeCheckbox.vue",
+      "content": "<script setup lang=\"ts\">\nimport { CheckIcon, MinusIcon } from '@lucide/vue';\nimport { ref } from 'vue';\nimport { Checkbox } from '@/components/ui/checkbox';\nimport { Tree, TreeItem } from '@/components/ui/tree';\n\ninterface FileNode {\n  id: string;\n  name: string;\n  children?: FileNode[];\n  disabled?: boolean;\n}\n\nconst items: FileNode[] = [\n  {\n    id: 'src',\n    name: 'src',\n    children: [\n      {\n        id: 'src/components',\n        name: 'components',\n        children: [\n          { id: 'src/components/Button.vue', name: 'Button.vue' },\n          { id: 'src/components/Dialog.vue', name: 'Dialog.vue' },\n          { id: 'src/components/Tree.vue', name: 'Tree.vue' },\n        ],\n      },\n      {\n        id: 'src/composables',\n        name: 'composables',\n        children: [\n          { id: 'src/composables/useTheme.ts', name: 'useTheme.ts' },\n        ],\n      },\n      { id: 'src/App.vue', name: 'App.vue' },\n      { id: 'src/main.ts', name: 'main.ts' },\n    ],\n  },\n  {\n    id: 'public',\n    name: 'public',\n    children: [\n      { id: 'public/favicon.svg', name: 'favicon.svg' },\n    ],\n  },\n  { id: 'package.json', name: 'package.json' },\n  { id: 'README.md', name: 'README.md' },\n];\n\nconst selected = ref<FileNode[]>([]);\n</script>\n\n<template>\n  <Tree\n    v-slot=\"{ flattenItems }\"\n    v-model=\"selected\"\n    multiple\n    propagate-select\n    bubble-select\n    selection-behavior=\"toggle\"\n    :items=\"items\"\n    :get-key=\"(item: FileNode) => item.id\"\n    :default-expanded=\"['src', 'src/components']\"\n    aria-label=\"Files to include\"\n    class=\"example-sigma-ui-tree-checkbox\"\n  >\n    <TreeItem\n      v-for=\"item in flattenItems\"\n      :key=\"item._id\"\n      v-bind=\"item.bind\"\n    >\n      <template #default=\"{ isSelected, isIndeterminate, handleSelect }\">\n        <span class=\"example-sigma-ui-tree-checkbox__row\">\n          <Checkbox\n            :model-value=\"isIndeterminate ? 'indeterminate' : isSelected\"\n            tabindex=\"-1\"\n            :aria-label=\"`Select ${item.value.name}`\"\n            @click.stop\n            @update:model-value=\"handleSelect()\"\n          >\n            <MinusIcon\n              v-if=\"isIndeterminate\"\n              class=\"sigma-ui-checkbox__icon\"\n            />\n            <CheckIcon\n              v-else\n              class=\"sigma-ui-checkbox__icon\"\n            />\n          </Checkbox>\n          {{ item.value.name }}\n        </span>\n      </template>\n    </TreeItem>\n  </Tree>\n</template>\n\n<style>\n@layer base, components;\n\n@layer components {\n  .example-sigma-ui-tree-checkbox {\n    max-width: 20rem;\n    padding: calc(var(--spacing) * 2);\n    border: 1px solid var(--border);\n    border-radius: var(--radius-lg);\n  }\n\n  .example-sigma-ui-tree-checkbox__row {\n    display: flex;\n    align-items: center;\n    gap: calc(var(--spacing) * 2);\n  }\n}\n</style>\n",
+      "type": "registry:example"
+    }
+  ]
+}

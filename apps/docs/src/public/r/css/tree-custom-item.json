@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "tree-custom-item",
+  "type": "registry:example",
+  "title": "TreeCustomItem",
+  "dependencies": [
+    "@lucide/vue@^1.59.0"
+  ],
+  "registryDependencies": [
+    "badge",
+    "tree"
+  ],
+  "files": [
+    {
+      "path": "example/TreeCustomItem.vue",
+      "content": "<script setup lang=\"ts\">\nimport { ref } from 'vue';\nimport { FileIcon, FolderIcon, FolderOpenIcon } from '@lucide/vue';\nimport { Badge } from '@/components/ui/badge';\nimport { Tree, TreeItem } from '@/components/ui/tree';\n\ninterface FileNode {\n  id: string;\n  name: string;\n  status?: 'M' | 'A' | 'U';\n  children?: FileNode[];\n}\n\nconst items: FileNode[] = [\n  {\n    id: 'src',\n    name: 'src',\n    children: [\n      { id: 'src/App.vue', name: 'App.vue', status: 'M' },\n      { id: 'src/main.ts', name: 'main.ts' },\n      { id: 'src/router.ts', name: 'router.ts', status: 'A' },\n    ],\n  },\n  {\n    id: 'docs',\n    name: 'docs',\n    children: [\n      { id: 'docs/guide.md', name: 'guide.md', status: 'U' },\n    ],\n  },\n  { id: 'package.json', name: 'package.json', status: 'M' },\n];\n\nconst selected = ref<FileNode>();\n</script>\n\n<template>\n  <Tree\n    v-slot=\"{ flattenItems }\"\n    v-model=\"selected\"\n    :items=\"items\"\n    :get-key=\"(item: FileNode) => item.id\"\n    :default-expanded=\"['src']\"\n    aria-label=\"Changed files\"\n    class=\"example-sigma-ui-tree-custom\"\n  >\n    <TreeItem\n      v-for=\"item in flattenItems\"\n      :key=\"item._id\"\n      v-bind=\"item.bind\"\n    >\n      <template #icon=\"{ isExpanded }\">\n        <component\n          :is=\"isExpanded ? FolderOpenIcon : FolderIcon\"\n          v-if=\"item.hasChildren\"\n        />\n        <FileIcon v-else />\n      </template>\n      <span class=\"example-sigma-ui-tree-custom__row\">\n        {{ item.value.name }}\n        <Badge\n          v-if=\"item.value.status\"\n          variant=\"secondary\"\n        >\n          {{ item.value.status }}\n        </Badge>\n      </span>\n    </TreeItem>\n  </Tree>\n</template>\n\n<style>\n@layer base, components;\n\n@layer components {\n  .example-sigma-ui-tree-custom {\n    max-width: 20rem;\n    padding: calc(var(--spacing) * 2);\n    border: 1px solid var(--border);\n    border-radius: var(--radius-lg);\n  }\n\n  .example-sigma-ui-tree-custom__row {\n    display: flex;\n    align-items: center;\n    justify-content: space-between;\n    gap: calc(var(--spacing) * 2);\n  }\n}\n</style>\n",
+      "type": "registry:example"
+    }
+  ]
+}

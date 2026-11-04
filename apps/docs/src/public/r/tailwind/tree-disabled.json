@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "tree-disabled",
+  "type": "registry:example",
+  "title": "TreeDisabled",
+  "dependencies": [
+    "@lucide/vue@^1.59.0"
+  ],
+  "registryDependencies": [
+    "tree"
+  ],
+  "files": [
+    {
+      "path": "example/TreeDisabled.vue",
+      "content": "<script setup lang=\"ts\">\nimport { ref } from 'vue';\nimport { FileIcon, FolderIcon, FolderOpenIcon } from '@lucide/vue';\nimport { Tree, TreeItem } from '@/components/ui/tree';\n\ninterface FileNode {\n  id: string;\n  name: string;\n  disabled?: boolean;\n  children?: FileNode[];\n}\n\nconst items: FileNode[] = [\n  {\n    id: 'src',\n    name: 'src',\n    children: [\n      { id: 'src/App.vue', name: 'App.vue' },\n      { id: 'src/legacy.ts', name: 'legacy.ts', disabled: true },\n    ],\n  },\n  {\n    id: 'vendor',\n    name: 'vendor (locked)',\n    disabled: true,\n    children: [\n      { id: 'vendor/lib.js', name: 'lib.js' },\n    ],\n  },\n  { id: 'README.md', name: 'README.md' },\n];\n\nconst selected = ref<FileNode>();\n</script>\n\n<template>\n  <Tree\n    v-slot=\"{ flattenItems }\"\n    v-model=\"selected\"\n    :items=\"items\"\n    :get-key=\"(item: FileNode) => item.id\"\n    :default-expanded=\"['src']\"\n    aria-label=\"Files\"\n    class=\"max-w-xs rounded-lg border p-2\"\n  >\n    <TreeItem\n      v-for=\"item in flattenItems\"\n      :key=\"item._id\"\n      v-bind=\"item.bind\"\n      :disabled=\"item.value.disabled\"\n    >\n      <template #icon=\"{ isExpanded }\">\n        <component\n          :is=\"isExpanded ? FolderOpenIcon : FolderIcon\"\n          v-if=\"item.hasChildren\"\n        />\n        <FileIcon v-else />\n      </template>\n      {{ item.value.name }}\n    </TreeItem>\n  </Tree>\n</template>\n",
+      "type": "registry:example"
+    }
+  ]
+}

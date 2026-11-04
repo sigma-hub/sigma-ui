@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "tree-multiple",
+  "type": "registry:example",
+  "title": "TreeMultiple",
+  "dependencies": [
+    "@lucide/vue@^1.59.0"
+  ],
+  "registryDependencies": [
+    "tree"
+  ],
+  "files": [
+    {
+      "path": "example/TreeMultiple.vue",
+      "content": "<script setup lang=\"ts\">\nimport { ref } from 'vue';\nimport { FileIcon, FolderIcon, FolderOpenIcon } from '@lucide/vue';\nimport { Tree, TreeItem } from '@/components/ui/tree';\n\ninterface FileNode {\n  id: string;\n  name: string;\n  children?: FileNode[];\n  disabled?: boolean;\n}\n\nconst items: FileNode[] = [\n  {\n    id: 'src',\n    name: 'src',\n    children: [\n      {\n        id: 'src/components',\n        name: 'components',\n        children: [\n          { id: 'src/components/Button.vue', name: 'Button.vue' },\n          { id: 'src/components/Dialog.vue', name: 'Dialog.vue' },\n          { id: 'src/components/Tree.vue', name: 'Tree.vue' },\n        ],\n      },\n      {\n        id: 'src/composables',\n        name: 'composables',\n        children: [\n          { id: 'src/composables/useTheme.ts', name: 'useTheme.ts' },\n        ],\n      },\n      { id: 'src/App.vue', name: 'App.vue' },\n      { id: 'src/main.ts', name: 'main.ts' },\n    ],\n  },\n  {\n    id: 'public',\n    name: 'public',\n    children: [\n      { id: 'public/favicon.svg', name: 'favicon.svg' },\n    ],\n  },\n  { id: 'package.json', name: 'package.json' },\n  { id: 'README.md', name: 'README.md' },\n];\n\nconst selected = ref<FileNode[]>([]);\n</script>\n\n<template>\n  <div class=\"flex max-w-xs flex-col gap-3\">\n    <Tree\n      v-slot=\"{ flattenItems }\"\n      v-model=\"selected\"\n      multiple\n      :items=\"items\"\n      :get-key=\"(item: FileNode) => item.id\"\n      :default-expanded=\"['src', 'src/components']\"\n      aria-label=\"Project files\"\n      class=\"rounded-lg border p-2\"\n    >\n      <TreeItem\n        v-for=\"item in flattenItems\"\n        :key=\"item._id\"\n        v-bind=\"item.bind\"\n      >\n        <template #icon=\"{ isExpanded }\">\n          <component\n            :is=\"isExpanded ? FolderOpenIcon : FolderIcon\"\n            v-if=\"item.hasChildren\"\n          />\n          <FileIcon v-else />\n        </template>\n        {{ item.value.name }}\n      </TreeItem>\n    </Tree>\n    <p class=\"text-sm text-muted-foreground\">\n      {{ selected.length }} selected. Hold <kbd>Ctrl</kbd> or <kbd>Shift</kbd> to select several rows.\n    </p>\n  </div>\n</template>\n",
+      "type": "registry:example"
+    }
+  ]
+}

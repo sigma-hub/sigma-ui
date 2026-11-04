@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "tree-rtl",
+  "type": "registry:example",
+  "title": "TreeRtl",
+  "dependencies": [
+    "@lucide/vue@^1.59.0"
+  ],
+  "registryDependencies": [
+    "tree"
+  ],
+  "files": [
+    {
+      "path": "example/TreeRtl.vue",
+      "content": "<script setup lang=\"ts\">\nimport { ref } from 'vue';\nimport { FileIcon, FolderIcon, FolderOpenIcon } from '@lucide/vue';\nimport { Tree, TreeItem } from '@/components/ui/tree';\n\ninterface FileNode {\n  id: string;\n  name: string;\n  children?: FileNode[];\n}\n\nconst items: FileNode[] = [\n  {\n    id: 'documents',\n    name: 'المستندات',\n    children: [\n      { id: 'documents/report', name: 'التقرير السنوي.pdf' },\n      { id: 'documents/notes', name: 'ملاحظات.txt' },\n    ],\n  },\n  {\n    id: 'pictures',\n    name: 'الصور',\n    children: [\n      { id: 'pictures/trip', name: 'الرحلة.png' },\n    ],\n  },\n  { id: 'readme', name: 'اقرأني.md' },\n];\n\nconst selected = ref<FileNode>();\n</script>\n\n<template>\n  <Tree\n    v-slot=\"{ flattenItems }\"\n    v-model=\"selected\"\n    dir=\"rtl\"\n    :items=\"items\"\n    :get-key=\"(item: FileNode) => item.id\"\n    :default-expanded=\"['documents']\"\n    aria-label=\"الملفات\"\n    class=\"example-sigma-ui-tree-rtl\"\n  >\n    <TreeItem\n      v-for=\"item in flattenItems\"\n      :key=\"item._id\"\n      v-bind=\"item.bind\"\n    >\n      <template #icon=\"{ isExpanded }\">\n        <component\n          :is=\"isExpanded ? FolderOpenIcon : FolderIcon\"\n          v-if=\"item.hasChildren\"\n        />\n        <FileIcon v-else />\n      </template>\n      {{ item.value.name }}\n    </TreeItem>\n  </Tree>\n</template>\n\n<style>\n@layer base, components;\n\n@layer components {\n  .example-sigma-ui-tree-rtl {\n    max-width: 20rem;\n    padding: calc(var(--spacing) * 2);\n    border: 1px solid var(--border);\n    border-radius: var(--radius-lg);\n  }\n}\n</style>\n",
+      "type": "registry:example"
+    }
+  ]
+}

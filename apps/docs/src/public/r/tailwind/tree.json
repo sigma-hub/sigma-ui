@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "tree",
+  "type": "registry:ui",
+  "title": "Tree",
+  "description": "A list of items that can be expanded, collapsed, and selected, such as a file tree.",
+  "dependencies": [
+    "@lucide/vue@^1.59.0",
+    "reka-ui@^2.11.0"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "ui/tree/Tree.vue",
+      "content": "<script setup lang=\"ts\" generic=\"T extends Record<string, any>, U extends Record<string, any> = T, M extends boolean = false\">\nimport { useAttrs } from 'vue';\n\nimport { type FlattenedItem, TreeRoot, type TreeRootEmits, type TreeRootProps, useForwardPropsEmits } from 'reka-ui';\nimport { cn } from '@/lib/utils';\ndefineOptions({\n  inheritAttrs: false,\n});\n\nconst attrs = useAttrs();\n\nconst delegatedAttrs = () => {\n  return Object.fromEntries(Object.entries(attrs).filter(([key]) => key !== 'class'));\n};\n\nconst props = defineProps<TreeRootProps<T, U, M>>();\nconst emits = defineEmits<TreeRootEmits<T, M>>();\nconst forwarded = useForwardPropsEmits(props, emits);\n\ninterface TreeSlotProps {\n  flattenItems: FlattenedItem<T>[];\n  modelValue: unknown;\n  expanded: string[];\n}\n\ndefineSlots<{\n  /**\n   * The rows. Render a `TreeItem` for every entry of `flattenItems`. The list is flat and already\n   * skips the children of collapsed items.\n   */\n  default?: (props: TreeSlotProps) => unknown;\n}>();\n</script>\n\n<template>\n  <TreeRoot\n    v-slot=\"slotProps\"\n    data-slot=\"tree\"\n    v-bind=\"({ ...forwarded, ...delegatedAttrs() } as unknown as TreeRootProps<Record<string, any>, Record<string, any>, boolean>)\"\n    :class=\"cn('m-0 flex list-none flex-col gap-0.5 p-0 text-sm', $attrs.class ?? '')\"\n  >\n    <slot v-bind=\"(slotProps as unknown as TreeSlotProps)\" />\n  </TreeRoot>\n</template>\n",
+      "type": "registry:ui"
+    },
+    {
+      "path": "ui/tree/TreeItem.vue",
+      "content": "<script setup lang=\"ts\">\nimport { useAttrs } from 'vue';\n\nimport { TreeItem, type TreeItemEmits, type TreeItemProps, useForwardPropsEmits } from 'reka-ui';\nimport { ChevronRightIcon } from '@lucide/vue';\nimport { cn } from '@/lib/utils';\ndefineOptions({\n  inheritAttrs: false,\n});\n\nconst attrs = useAttrs();\n\nconst delegatedAttrs = () => {\n  return Object.fromEntries(Object.entries(attrs).filter(([key]) => key !== 'class'));\n};\n\nconst props = defineProps<TreeItemProps<Record<string, any>>>();\nconst emits = defineEmits<TreeItemEmits<Record<string, any>>>();\nconst forwarded = useForwardPropsEmits(props, emits);\n\ninterface TreeItemSlotProps {\n  isExpanded: boolean;\n  isSelected: boolean;\n  isIndeterminate: boolean | undefined;\n  isDisabled: boolean;\n  handleSelect: () => void;\n  handleToggle: () => void;\n}\n\ndefineSlots<{\n  /** The label of the row. */\n  default?: (props: TreeItemSlotProps) => unknown;\n  /** An icon between the chevron and the label, for example a file or folder icon. */\n  icon?: (props: TreeItemSlotProps) => unknown;\n  /** Replaces the chevron of items that have children. */\n  chevron?: (props: TreeItemSlotProps) => unknown;\n}>();\n</script>\n\n<template>\n  <TreeItem\n    v-slot=\"slotProps\"\n    data-slot=\"tree-item\"\n    v-bind=\"{ ...forwarded, ...delegatedAttrs() }\"\n    :style=\"{ '--tree-level': props.level }\"\n    :class=\"cn('group/tree-item flex cursor-default items-center gap-1 rounded-md py-1.5 pe-2 ps-[calc(var(--spacing)*2+(var(--tree-level)-1)*1rem)] outline-none select-none hover:bg-accent/60 focus-visible:outline-2 focus-visible:outline-solid focus-visible:-outline-offset-2 focus-visible:outline-ring data-[selected]:bg-accent data-[selected]:text-accent-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50', $attrs.class ?? '')\"\n  >\n    <span\n      data-slot=\"tree-item-chevron\"\n      aria-hidden=\"true\"\n      class=\"flex size-4 shrink-0 items-center justify-center text-muted-foreground invisible group-[[aria-expanded]]/tree-item:visible\"\n      @click.stop=\"slotProps.handleToggle()\"\n    >\n      <slot\n        name=\"chevron\"\n        v-bind=\"slotProps\"\n      >\n        <ChevronRightIcon class=\"size-4 transition-transform duration-150 group-data-[expanded]/tree-item:rotate-90 rtl:-scale-x-100 rtl:group-data-[expanded]/tree-item:-rotate-90\" />\n      </slot>\n    </span>\n    <span\n      v-if=\"$slots.icon\"\n      data-slot=\"tree-item-icon\"\n      class=\"flex shrink-0 items-center text-muted-foreground [&_svg]:size-4\"\n    >\n      <slot\n        name=\"icon\"\n        v-bind=\"slotProps\"\n      />\n    </span>\n    <span\n      data-slot=\"tree-item-label\"\n      class=\"min-w-0 flex-1 truncate\"\n    >\n      <slot v-bind=\"slotProps\" />\n    </span>\n  </TreeItem>\n</template>\n",
+      "type": "registry:ui"
+    },
+    {
+      "path": "ui/tree/index.ts",
+      "content": "export { default as Tree } from './Tree.vue';\nexport { default as TreeItem } from './TreeItem.vue';\n",
+      "type": "registry:ui"
+    }
+  ]
+}
