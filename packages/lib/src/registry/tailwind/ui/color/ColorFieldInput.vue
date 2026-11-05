@@ -22,6 +22,6 @@ const forwarded = useForwardProps(props);
   <ColorFieldInput
     data-slot="color-field-input"
     v-bind="{ ...forwarded, ...delegatedAttrs() }"
-    :class="cn('flex h-9 w-full min-w-0 rounded-md border border-input bg-transparent px-3 py-1 text-base outline-none focus-visible:outline-2 focus-visible:outline-ring focus-visible:outline-offset-2 md:text-sm', $attrs.class ?? '')"
+    :class="cn('flex h-9 w-full min-w-0 rounded-md border border-input bg-transparent px-3 py-1 text-base outline-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-ring focus-visible:outline-offset-2 md:text-sm', $attrs.class ?? '')"
   />
 </template>

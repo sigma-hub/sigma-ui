@@ -23,7 +23,7 @@ const forwarded = useForwardPropsEmits(props, emits);
   <ColorSwatchPickerItem
     data-slot="color-swatch-picker-item"
     v-bind="{ ...forwarded, ...delegatedAttrs() }"
-    :class="cn('rounded-md outline-none focus-visible:outline-2 focus-visible:outline-ring data-[highlighted]:outline-2 data-[highlighted]:outline-ring', $attrs.class ?? '')"
+    :class="cn('rounded-md outline-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-ring data-[highlighted]:outline-2 data-[highlighted]:outline-solid data-[highlighted]:outline-ring', $attrs.class ?? '')"
   >
     <slot />
   </ColorSwatchPickerItem>
